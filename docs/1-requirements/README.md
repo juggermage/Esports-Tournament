@@ -2,39 +2,39 @@
 
 ## Use case diagram
 
-![Use case diagram](use-case-diagram.svg)
+![Діаграма варіантів використання Esports Tournament](use-case-diagram.svg)
 
-Source: [use-case-diagram.puml](use-case-diagram.puml)
+Джерело: [use-case-diagram.puml](use-case-diagram.puml)
 
-| Actor | Kind | What they want from the system |
+| Актор | Тип | Роль у системі |
 |---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| **Player** | Основний, людина | Реєструється на турнір і переглядає розклад матчів. |
+| **Organizer** | Основний, людина | Призначає матчі та фіксує їхні результати. |
+| **Discord Bot** | Допоміжний, зовнішня система | Отримує від системи рахунок і переможця та публікує їх у Discord-каналі турніру. |
 
-## Use case specification: UC2 Do Something Else
+## Use case specification: UC4 Record Match Result
 
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
-
-| Field | Content |
+| Поле | Опис |
 |---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| **Primary actor** | Organizer |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | Організатор увійшов у систему. |
+| **Success guarantee** | Рахунок і переможця збережено для вибраного матчу. Матч має стан `Completed`. |
 
-**Main success scenario**
+### Main success scenario
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Організатор вибирає матч, результат якого хоче зафіксувати.
+2. Система показує учасників матчу та його поточний стан.
+3. Організатор подає фінальний рахунок і вказує переможця.
+4. Система перевіряє, що матч має стан `In Progress`, рахунок складається з двох невід’ємних цілих чисел, а вказаний переможець є учасником матчу й має вищий рахунок.
+5. Система зберігає рахунок і переможця та переводить матч у стан `Completed`.
+6. Система передає результат до Discord Bot для публікації в каналі турніру та отримує підтвердження публікації.
+7. Система показує організатору збережений рахунок, переможця та стан матчу `Completed`.
 
-**Extensions**
+### Extensions
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+- **4a. Матч має стан, відмінний від `In Progress`.** Система повідомляє, що результат можна зафіксувати лише для матчу, який триває. Стан і результат матчу залишаються без змін. Сценарій завершується.
+- **4b. Рахунок некоректний, вказаний переможець не є учасником матчу або його рахунок не вищий за рахунок суперника.** Система повідомляє, що саме треба виправити. Сценарій повертається до кроку 3.
+- **6a. Discord Bot недоступний.** Система зберігає сповіщення для повторної спроби публікації. Результат матчу вже збережено. Сценарій продовжується з кроку 7.
 
 **Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
