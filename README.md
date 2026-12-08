@@ -1,15 +1,14 @@
 # Name of Your System
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Esports Tournament — система для організації невеликого кіберспортивного турніру з однієї гри. Гравці реєструються на турнір і переглядають розклад матчів, а організатор призначає матчі та фіксує їхні результати. Коли розклад і рахунки публікують лише в Discord-чаті, їх легко пропустити серед інших повідомлень. Система зберігає розклад і результати в одному місці, а Discord Bot публікує підсумок матчу після збереження результату.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Залєвський Руслан, ІПЗ-32 |
+| **Roles** | Player, Organizer |
+| **Main use case** | Record Match Result |
+| **Entity with a life cycle** | Match — `Scheduled` → `In Progress` → `Completed`. Запланований матч також можна скасувати, тоді він переходить у `Cancelled`. |
+| **External system** | Discord Bot — публікує рахунок і переможця в каналі турніру. |
 
 ## Labs
 
@@ -30,7 +29,7 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 |  Організатор може зафіксувати результат лише для матчу в стані `In Progress`. Після збереження результату матч переходить у стан `Completed`. |
+| BR-2 | Переможцем матчу може бути лише один із двох гравців, призначених на цей матч. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
