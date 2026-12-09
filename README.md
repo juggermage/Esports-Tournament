@@ -31,5 +31,6 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 |---|---|
 | BR-1 |  Організатор може зафіксувати результат лише для матчу в стані `In Progress`. Після збереження результату матч переходить у стан `Completed`. |
 | BR-2 | Переможцем матчу може бути лише один із двох гравців, призначених на цей матч. |
+| BR-3 | Організатор може призначити матч лише між двома різними гравцями. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
