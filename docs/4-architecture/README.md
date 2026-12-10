@@ -13,22 +13,23 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, JavaScript | Показує розклад і результати матчів, приймає дані для реєстрації та дії організатора. |
+| **API** | Python | Перевіряє й зберігає результати матчів, публікує їх через Discord Bot і повторює невдалі публікації за записами в `discord_outbox`. |
+| **Database** | SQLite | Зберігає гравців, організаторів, турніри, реєстрації, матчі й записи для повторної публікації. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Повторюємо публікації в Discord із черги в SQLite
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** У кроці 5 сценарію `UC4 Record Match Result` API зберігає рахунок і переможця та переводить матч у стан `Completed`. На кроці 6 API звертається до Discord Bot. У цій моделі це готовий зовнішній сервіс, який публікує результати в каналі турніру. За гілкою `6a` тимчасова недоступність бота відкладає публікацію.
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** Після збереження результату API звертається до Discord Bot з обмеженим часом очікування. Якщо бот недоступний, API додає запис про матч у таблицю `discord_outbox` із Lab 2 і повертає організатору збережений результат. Фонове завдання в API повторює публікацію для записів без `sent_at` і заповнює це поле після підтвердження від бота.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ Організатор бачить збережений результат, навіть коли бот недоступний. Запис у `discord_outbox` зберігається після перезапуску API.
+- ✗ Початковий запит може чекати до спливу часу очікування. Потрібно підтримувати фонове завдання, а повідомлення в Discord може з’явитися пізніше.
+- ✗ Якщо бот опублікує повідомлення, але API не отримає підтвердження, повторна спроба може створити дублікат.
+- ✗ Якщо API зупиниться після збереження результату, але до публікації або запису в `discord_outbox`, результат матчу збережеться, а сповіщення може загубитися.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** Повертати помилку всього запиту, якщо публікація не вдалася. У цій гілці матч уже має стан `Completed`, тож помилка могла б спонукати організатора повторно подати рахунок, хоча API вже його зберіг.

@@ -1,33 +1,35 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Esports Tournament" "Реєстрація гравців, розклад і результати кіберспортивного турніру." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        player = person "Player" "Реєструється на турнір і переглядає розклад матчів."
+        organizer = person "Organizer" "Призначає матчі та фіксує їхні результати."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        esportsTournament = softwareSystem "Esports Tournament" "Керує реєстраціями, розкладом і результатами матчів." {
+            webApp = container "Web App" "Показує розклад і результати, приймає реєстрації й дані від організатора." "HTML, JavaScript" "Browser"
+            api = container "API" "Перевіряє й зберігає результати матчів, публікує їх і повторює невдалі публікації." "Python"
+            database = container "Database" "Зберігає гравців, організаторів, турніри, реєстрації, матчі й записи для повторної публікації." "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        discordBot = softwareSystem "Discord Bot" "Сторонній сервіс, який публікує рахунок і переможця в Discord-каналі турніру." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        player -> webApp "Реєструється та дивиться розклад через"
+        organizer -> webApp "Планує матчі та вносить результати через"
+        webApp -> api "Запитує та оновлює дані через" "JSON/HTTP"
+        api -> database "Читає та записує дані в" "SQL"
+        api -> discordBot "Публікує результати через" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext esportsTournament "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+
+        container esportsTournament "containers" {
             include *
             autolayout tb
         }
+
         styles {
             element "Person" {
                 shape Person
@@ -35,15 +37,15 @@ workspace "Name of Your System" "One sentence: what the system is for." {
                 color #ffffff
             }
             element "Software System" {
-                background #1168bd
-                color #ffffff
+                background #dbeafe
+                color #16324f
             }
             element "External" {
-                background #8a8a8a
+                background #5b6573
                 color #ffffff
             }
             element "Container" {
-                background #438dd5
+                background #2269a8
                 color #ffffff
             }
             element "Database" {
