@@ -4,7 +4,7 @@ One short entry per lab — a few honest lines are enough.
 If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
 Never give an AI tool passwords, keys or other people's personal data.
 
-## Lab 1 — TODO: date
+## Lab 1 — 08.12.2026
 
 | | |
 |---|---|
@@ -13,4 +13,39 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | Структуру специфікації з основним сценарієм та альтернативними гілками і опис для readme |
 | **What I rejected, and why** | Chatgpt запропонував 2 варіанти для гілки 6a при недоступності бота: 1)Організатор має побачити попередження й повторити публікацію вручну. 2)Система зберігає сповіщення для повторної спроби публікації. 1 варіант відхилено|
 
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+## Lab 2 — 09.12.2026
+
+| | |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Попросив ChatGPT допомогти з діаграмою класів, ERD і таблицею відповідності для Esports Tournament за вимогами методички. |
+| **What I accepted** | Використав модель із класами `Player`, `Organizer`, `Tournament`, `Registration` і `Match`. Залишив пояснення, що переможець має бути одним із двох учасників матчу і що це правило перевіряється в коді. |
+| **What I rejected, and why** | Прибрав окремий розділ «Перевірка на прикладах». У методичці це крок для самоперевірки моделі, а в шаблоні README такого розділу немає. |
+
+## Lab 3 — 10.12.2026
+
+| | |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Попросив підготувати діаграму послідовності для `UC4 Record Match Result`, `Findings` |
+| **What I accepted** | Використав діаграму, залишив висновок `F1`: перевірка стану під час запису не дає повторному запиту перезаписати збережений результат. |
+| **What I rejected, and why** | Пропозицій не відхиляв |
+
+## Lab 4 — 10.12.2026
+
+| | |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Попросив підготувати модель C4 у Structurizr DSL, згенерувати діаграми контексту й контейнерів |
+| **What I accepted** | Використав три контейнери: `Web App`, `API` та `Database`. Залишив `Discord Bot` зовнішнім сервісом. Після рецензії уточнив описи контейнерів і додав до ADR ризик втрати сповіщення, якщо API зупиниться до запису в `discord_outbox`. |
+| **What I rejected, and why** | Відхилив варіант записувати результат і запис у `discord_outbox` в одній транзакції. Це надійніше, але змінило б послідовність у Lab 3. Поточний компроміс описав у ADR. |
+
+## Lab 5 — 11.12.2026
+
+| | |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Попросив ChatGPT допомогти реалізувати `UC4 Record Match Result` на Python і SQLite, заповнити README. |
+| **What I accepted** | Використав API, автоматичні тести й симуляцію Discord Bot. |
+| **What I rejected, and why** | Не додав реальний мережевий виклик Discord Bot і таймаут. Для цієї лаби симуляції достатньо, щоб перевірити гілку `6a` і повторну публікацію. Це обмеження зафіксував у таблиці порівняння. Помітив і трохи переробив розбіжності, яких у таблиці немає, які побачив у відповідях API і в схемі |
+
